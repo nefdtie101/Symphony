@@ -3,6 +3,7 @@
 # It should be run by config/default
 resources:
 - bases/apps.example.com_applicationsets.yaml
+- bases/apps.example.com_symphonyerps.yaml
 # +kubebuilder:scaffold:crdkustomizeresource
 
 patches:

@@ -1,0 +1,13 @@
+apiVersion: apps.example.com/v1alpha1
+kind: SymphonyErp
+metadata:
+  name: my-erp
+spec:
+  siteName: "erp.mydomain.com"
+  dbHost: "mariadb"
+  dbPort: "3306"
+  dbRootUser: "root"
+  dbRootPassword: "password"
+  adminPassword: "admin"
+  erpNextVersion: "14.0.0"
+

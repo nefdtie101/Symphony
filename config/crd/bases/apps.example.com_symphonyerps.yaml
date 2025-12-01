@@ -4,20 +4,20 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     controller-gen.kubebuilder.io/version: v0.19.0
-  name: applicationsets.apps.example.com
+  name: symphonyerps.apps.example.com
 spec:
   group: apps.example.com
   names:
-    kind: ApplicationSet
-    listKind: ApplicationSetList
-    plural: applicationsets
-    singular: applicationset
+    kind: SymphonyErp
+    listKind: SymphonyErpList
+    plural: symphonyerps
+    singular: symphonyerp
   scope: Namespaced
   versions:
   - name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: ApplicationSet is the Schema for the applicationsets API
+        description: SymphonyErp is the Schema for the symphonyerps API
         properties:
           apiVersion:
             description: |-
@@ -37,19 +37,49 @@ spec:
           metadata:
             type: object
           spec:
-            description: spec defines the desired state of ApplicationSet
+            description: SymphonyErpSpec defines the desired state of SymphonyErp
             properties:
-              foo:
-                description: foo is an example field of ApplicationSet. Edit applicationset_types.go
-                  to remove/update
+              adminPassword:
                 type: string
+              dbConnectionString:
+                type: string
+              dbHost:
+                type: string
+              dbName:
+                type: string
+              dbPassword:
+                type: string
+              dbPort:
+                type: string
+              dbUser:
+                type: string
+              erpNextImage:
+                type: string
+              erpNextVersion:
+                type: string
+              nginxImage:
+                type: string
+              siteName:
+                description: ERPNext configuration fields
+                type: string
+            required:
+            - adminPassword
+            - dbHost
+            - dbName
+            - dbPassword
+            - dbPort
+            - dbUser
+            - erpNextImage
+            - erpNextVersion
+            - nginxImage
+            - siteName
             type: object
           status:
-            description: status defines the observed state of ApplicationSet
+            description: SymphonyErpStatus defines the observed state of SymphonyErp.
             properties:
               conditions:
                 description: |-
-                  conditions represent the current state of the ApplicationSet resource.
+                  conditions represent the current state of the SymphonyErp resource.
                   Each condition has a unique type and reflects the status of a specific aspect of the resource.
 
                   Standard condition types include:
@@ -117,8 +147,6 @@ spec:
                 - type
                 x-kubernetes-list-type: map
             type: object
-        required:
-        - spec
         type: object
     served: true
     storage: true

@@ -23,29 +23,31 @@ import (
 // EDIT THIS FILE!  THIS IS SCAFFOLDING FOR YOU TO OWN!
 // NOTE: json tags are required.  Any new fields you add must have json tags for the fields to be serialized.
 
-// ApplicationSetSpec defines the desired state of ApplicationSet
-type ApplicationSetSpec struct {
-	// Applications is a list of applications to deploy
-	Applications []ApplicationSpec `json:"applications"`
+// SymphonyErpSpec defines the desired state of SymphonyErp
+type SymphonyErpSpec struct {
+	// ERPNext configuration fields
+	SiteName           string `json:"siteName"`
+	ErpNextVersion     string `json:"erpNextVersion"`
+	ErpNextImage       string `json:"erpNextImage"`
+	AdminPassword      string `json:"adminPassword"`
+	DBHost             string `json:"dbHost"`
+	DBPort             string `json:"dbPort"`
+	DBUser             string `json:"dbUser"`
+	DBPassword         string `json:"dbPassword"`
+	DBName             string `json:"dbName"`
+	DBConnectionString string `json:"dbConnectionString,omitempty"`
+	NginxImage         string `json:"nginxImage"`
 }
 
-// ApplicationSpec defines a single application deployment
-type ApplicationSpec struct {
-	Name     string            `json:"name"`
-	Image    string            `json:"image"`
-	Replicas int32             `json:"replicas"`
-	Env      map[string]string `json:"env,omitempty"`
-}
-
-// ApplicationSetStatus defines the observed state of ApplicationSet.
-type ApplicationSetStatus struct {
+// SymphonyErpStatus defines the observed state of SymphonyErp.
+type SymphonyErpStatus struct {
 	// INSERT ADDITIONAL STATUS FIELD - define observed state of cluster
 	// Important: Run "make" to regenerate code after modifying this file
 
 	// For Kubernetes API conventions, see:
 	// https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#typical-status-properties
 
-	// conditions represent the current state of the ApplicationSet resource.
+	// conditions represent the current state of the SymphonyErp resource.
 	// Each condition has a unique type and reflects the status of a specific aspect of the resource.
 	//
 	// Standard condition types include:
@@ -63,32 +65,23 @@ type ApplicationSetStatus struct {
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 
-// ApplicationSet is the Schema for the applicationsets API
-type ApplicationSet struct {
-	metav1.TypeMeta `json:",inline"`
-
-	// metadata is a standard object metadata
-	// +optional
-	metav1.ObjectMeta `json:"metadata,omitzero"`
-
-	// spec defines the desired state of ApplicationSet
-	// +required
-	Spec ApplicationSetSpec `json:"spec"`
-
-	// status defines the observed state of ApplicationSet
-	// +optional
-	Status ApplicationSetStatus `json:"status,omitzero"`
+// SymphonyErp is the Schema for the symphonyerps API
+type SymphonyErp struct {
+	metav1.TypeMeta   `json:",inline"`
+	metav1.ObjectMeta `json:"metadata,omitempty"`
+	Spec              SymphonyErpSpec   `json:"spec,omitempty"`
+	Status            SymphonyErpStatus `json:"status,omitempty"`
 }
 
 // +kubebuilder:object:root=true
 
-// ApplicationSetList contains a list of ApplicationSet
-type ApplicationSetList struct {
+// SymphonyErpList contains a list of SymphonyErp
+type SymphonyErpList struct {
 	metav1.TypeMeta `json:",inline"`
-	metav1.ListMeta `json:"metadata,omitzero"`
-	Items           []ApplicationSet `json:"items"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []SymphonyErp `json:"items"`
 }
 
 func init() {
-	SchemeBuilder.Register(&ApplicationSet{}, &ApplicationSetList{})
+	SchemeBuilder.Register(&SymphonyErp{}, &SymphonyErpList{})
 }

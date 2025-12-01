@@ -30,7 +30,7 @@ import (
 	appsv1alpha1 "github.com/example/symphony-operator/api/v1alpha1"
 )
 
-var _ = Describe("ApplicationSet Controller", func() {
+var _ = Describe("SymphonyErp Controller", func() {
 	Context("When reconciling a resource", func() {
 		const resourceName = "test-resource"
 
@@ -40,13 +40,13 @@ var _ = Describe("ApplicationSet Controller", func() {
 			Name:      resourceName,
 			Namespace: "default", // TODO(user):Modify as needed
 		}
-		applicationset := &appsv1alpha1.ApplicationSet{}
+		symphonyerp := &appsv1alpha1.SymphonyErp{}
 
 		BeforeEach(func() {
-			By("creating the custom resource for the Kind ApplicationSet")
-			err := k8sClient.Get(ctx, typeNamespacedName, applicationset)
+			By("creating the custom resource for the Kind SymphonyErp")
+			err := k8sClient.Get(ctx, typeNamespacedName, symphonyerp)
 			if err != nil && errors.IsNotFound(err) {
-				resource := &appsv1alpha1.ApplicationSet{
+				resource := &appsv1alpha1.SymphonyErp{
 					ObjectMeta: metav1.ObjectMeta{
 						Name:      resourceName,
 						Namespace: "default",
@@ -59,16 +59,16 @@ var _ = Describe("ApplicationSet Controller", func() {
 
 		AfterEach(func() {
 			// TODO(user): Cleanup logic after each test, like removing the resource instance.
-			resource := &appsv1alpha1.ApplicationSet{}
+			resource := &appsv1alpha1.SymphonyErp{}
 			err := k8sClient.Get(ctx, typeNamespacedName, resource)
 			Expect(err).NotTo(HaveOccurred())
 
-			By("Cleanup the specific resource instance ApplicationSet")
+			By("Cleanup the specific resource instance SymphonyErp")
 			Expect(k8sClient.Delete(ctx, resource)).To(Succeed())
 		})
 		It("should successfully reconcile the resource", func() {
 			By("Reconciling the created resource")
-			controllerReconciler := &ApplicationSetReconciler{
+			controllerReconciler := &SymphonyErpReconciler{
 				Client: k8sClient,
 				Scheme: k8sClient.Scheme(),
 			}

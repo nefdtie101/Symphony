@@ -7,7 +7,7 @@ rules:
 - apiGroups:
   - apps.example.com
   resources:
-  - applicationsets
+  - symphonyerps
   verbs:
   - create
   - delete
@@ -19,13 +19,13 @@ rules:
 - apiGroups:
   - apps.example.com
   resources:
-  - applicationsets/finalizers
+  - symphonyerps/finalizers
   verbs:
   - update
 - apiGroups:
   - apps.example.com
   resources:
-  - applicationsets/status
+  - symphonyerps/status
   verbs:
   - get
   - patch

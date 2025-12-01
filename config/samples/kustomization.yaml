@@ -1,4 +1,4 @@
 ## Append samples of your project ##
 resources:
-- apps_v1alpha1_applicationset.yaml
+- apps_v1alpha1_symphonyerp.yaml
 # +kubebuilder:scaffold:manifestskustomizesamples
